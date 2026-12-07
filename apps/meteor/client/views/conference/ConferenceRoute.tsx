@@ -1,6 +1,7 @@
-import { ShortcutScopeProvider } from '@rocket.chat/ui-client';
+import { shortcutRegistry } from '@rocket.chat/ui-client';
 import { ConferenceViewport, ConferenceWindow } from '@rocket.chat/ui-conference';
 import { useRouteParameter, useSearchParameter } from '@rocket.chat/ui-contexts';
+import { useEffect } from 'react';
 
 import ConferencePage from './ConferencePage';
 import ConferencePageError from './ConferencePageError';
@@ -10,10 +11,12 @@ import ConferenceProvider from './providers/ConferenceProvider';
 import AuthenticationCheck from '../root/MainLayout/AuthenticationCheck';
 import PageLoading from '../root/PageLoading';
 
-const ConferenceRouteContent = () => {
+const ConferenceRoute = () => {
 	const id = useRouteParameter('id');
 	const callUrlParam = useSearchParameter('callUrl');
 	const rid = useSearchParameter('rid');
+
+	useEffect(() => shortcutRegistry.pushScope('conference'), []);
 
 	if (callUrlParam) {
 		return (
@@ -52,11 +55,5 @@ const ConferenceRouteContent = () => {
 		</ConferenceViewport>
 	);
 };
-
-const ConferenceRoute = () => (
-	<ShortcutScopeProvider scope='conference'>
-		<ConferenceRouteContent />
-	</ShortcutScopeProvider>
-);
 
 export default ConferenceRoute;
