@@ -517,7 +517,6 @@ function Button(props: ButtonProps) {
 			compact && 'rcx-button--compact',
 			square && size && `rcx-button--${size}-square`,
 			loading && 'rcx-button--loading',
-			Boolean(icon || loading) && !square && hasVisibleLabel(children) && 'rcx-button--with-icon',
 		]
 			.filter(Boolean)
 			.join(' '),
@@ -526,6 +525,8 @@ function Button(props: ButtonProps) {
 	const fontScale = fontScaleOf(size);
 	const box = boxOf(size, Boolean(compact), Boolean(square));
 	const iconSize = iconSizeOf(size);
+	// The margin separates the icon from the label, so it is carried by an icon that has one beside it
+	const iconClasses = !square && hasVisibleLabel(children) ? 'rcx-button__icon rcx-button__icon--spaced' : 'rcx-button__icon';
 
 	// A link has no disabled state, so it keeps the colors of its kind
 	const paint = props.is === 'a' || !unavailable ? (variant ?? 'secondary') : (`${variant ?? 'secondary'}-disabled` as const);
@@ -534,8 +535,8 @@ function Button(props: ButtonProps) {
 		// The button is not a Box, so without this the margins of a Margins above it would land on the Boxes inside it
 		<BoxTransforms.Provider value={null}>
 			<ButtonContent paint={paint} className='rcx-button--content'>
-				{icon && !loading && <Icon className='rcx-button__icon' size={iconSize} name={icon} />}
-				{loading && <Icon className='rcx-button__icon' size={iconSize} name='loading' />}
+				{icon && !loading && <Icon className={iconClasses} size={iconSize} name={icon} />}
+				{loading && <Icon className={iconClasses} size={iconSize} name='loading' />}
 				{children}
 			</ButtonContent>
 		</BoxTransforms.Provider>

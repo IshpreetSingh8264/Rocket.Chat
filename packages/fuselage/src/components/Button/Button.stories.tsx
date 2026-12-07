@@ -338,7 +338,7 @@ const canvasProbeStyles = `
 		background: rgba(236, 13, 42, 0.18);
 	}
 	/* The label is a text node, so the gap is tinted with an offset shadow. */
-	.rcx-icon-canvas-probe .rcx-button--with-icon .rcx-icon {
+	.rcx-icon-canvas-probe .rcx-button__icon--spaced {
 		box-shadow: 4px 0 0 0 rgba(255, 255, 255, 0.55);
 	}
 `;
