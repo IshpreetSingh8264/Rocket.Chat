@@ -7,9 +7,9 @@ import { notifyOnRoomChangedById, notifyOnSubscriptionChanged } from '../notifyL
 export const deleteRoom = async function (rid: string): Promise<void> {
 	await FileUpload.removeFilesByRoomId(rid);
 
-	await Messages.removeByRoomId(rid);
-
 	await callbacks.run('beforeDeleteRoom', rid);
+
+	await Messages.removeByRoomId(rid);
 
 	await Subscriptions.removeByRoomId(rid, {
 		async onTrash(doc) {
