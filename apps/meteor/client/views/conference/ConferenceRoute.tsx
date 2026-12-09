@@ -10,6 +10,7 @@ import { NEW_CONFERENCE_ID } from './lib/callWindow';
 import ConferenceProvider from './providers/ConferenceProvider';
 import AuthenticationCheck from '../root/MainLayout/AuthenticationCheck';
 import PageLoading from '../root/PageLoading';
+import { useKeyboardShortcutsHotkey } from '../root/hooks/useKeyboardShortcutsHotkey';
 
 const ConferenceRoute = () => {
 	const id = useRouteParameter('id');
@@ -17,6 +18,7 @@ const ConferenceRoute = () => {
 	const rid = useSearchParameter('rid');
 
 	useEffect(() => shortcutRegistry.pushScope('conference'), []);
+	useKeyboardShortcutsHotkey('conference');
 
 	if (callUrlParam) {
 		return (
